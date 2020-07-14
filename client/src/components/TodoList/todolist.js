@@ -3,7 +3,7 @@ import React from 'react'
 const Todolist = props => {
    
     return (
-        <div className="col-sm-12">
+        <div>
             <ol>
                 {
                     props.todolist.map((item, key) => {

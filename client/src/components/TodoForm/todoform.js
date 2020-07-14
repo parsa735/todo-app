@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, Fragment } from 'react'
 import { todoSrv } from '../../services/featherServices'
 import "./todoform.css"
 const Todoform = props => {
@@ -8,9 +8,9 @@ const Todoform = props => {
         compeleted: false
     }
 
-    const createTodo = async () => {
+    const createTodo = () => {
 
-        await todoSrv.create({
+        todoSrv.create({
             text: todo.text.value
         }).then((res) => {
             // props.setTodolist(prev => [...prev , res])
@@ -21,22 +21,20 @@ const Todoform = props => {
 
 
     return (
-        <div className="row">
-            <div className="col-sm-12">
 
-                    <div className="input-plus">
-                        <input type="text" placeholder="Enter text" className="form-control"  {...todo.text}/><i className="fa fa-plus-circle" onClick={createTodo}></i>
-                    </div>
 
+        <Fragment>
+            <div className="input-plus">
+                <input type="text" placeholder="Enter text" className="form-control"  {...todo.text} /><i className="fa fa-plus-circle" onClick={createTodo}></i>
             </div>
             <br />
+        </Fragment>
 
 
 
 
 
 
-        </div>
     )
 }
 const useHandleForm = initialValue => {

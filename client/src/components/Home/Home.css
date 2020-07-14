@@ -1,21 +1,38 @@
 body {
     overflow-x: hidden;
 }
+
+.container-grid {
+  display: grid;
+  
+  grid-template-columns: 33% 33% 33%;
+  
+
+}
+
+
+.container-grid .box-grid {
+    grid-column-start: 2;
+    grid-column-end: 2;
+}
+
+
+
 .box-primary {
-    width: 100%;
+    margin-top: 50px;
     height: 600px;
     overflow-y: scroll;
     overflow-x: hidden;
     background-color: #35393a;
     border-radius: 10px;
     color: white;
+    
 }
 
 .box-primary::-webkit-scrollbar {
     display: none;
   }
   
-  /* Hide scrollbar for IE, Edge and Firefox */
   .box-primary {
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
@@ -35,6 +52,7 @@ body {
   width: 80%;
  min-height: 30px;
  height: auto;
+ margin-right: 10px;
   background-color: rgb(209, 26, 179);
   margin-top: 15px;
   border-radius: 10px;
@@ -73,4 +91,594 @@ body {
 
 .box-primary li::-webkit-scrollbar {
   display: none;
+}
+
+
+
+
+
+
+
+
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (-webkit-min-device-pixel-ratio: 1) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (orientation: portrait) 
+  and (-webkit-min-device-pixel-ratio: 1) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (orientation: landscape) 
+  and (-webkit-min-device-pixel-ratio: 1) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (orientation: portrait) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+
+@media only screen 
+  and (min-device-width: 768px) 
+  and (max-device-width: 1024px) 
+  and (orientation: landscape) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+
+@media only screen 
+  and (min-device-width: 834px) 
+  and (max-device-width: 1112px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+
+@media only screen 
+  and (min-device-width: 834px) 
+  and (max-device-width: 834px) 
+  and (orientation: portrait) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+
+@media only screen 
+  and (min-device-width: 1112px) 
+  and (max-device-width: 1112px) 
+  and (orientation: landscape) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+
+@media only screen 
+  and (min-device-width: 1024px) 
+  and (max-device-width: 1366px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+
+@media only screen 
+  and (min-device-width: 1024px) 
+  and (max-device-width: 1024px) 
+  and (orientation: portrait) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+@media only screen 
+  and (min-device-width: 1366px) 
+  and (max-device-width: 1366px) 
+  and (orientation: landscape) 
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+
+
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 480px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+/* ----------- iPhone 5, 5S, 5C and 5SE ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) {
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 320px) 
+  and (max-device-width: 568px)
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) {
+
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+/* ----------- iPhone 6, 6S, 7 and 8 ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 667px) 
+  and (-webkit-min-device-pixel-ratio: 2) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 667px) 
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: portrait) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 667px) 
+  and (-webkit-min-device-pixel-ratio: 2)
+  and (orientation: landscape) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+}
+
+/* ----------- iPhone 6+, 7+ and 8+ ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 414px) 
+  and (max-device-width: 736px) 
+  and (-webkit-min-device-pixel-ratio: 3) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 414px) 
+  and (max-device-width: 736px) 
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: portrait) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 414px) 
+  and (max-device-width: 736px) 
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: landscape) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* ----------- iPhone X ----------- */
+
+/* Portrait and Landscape */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 812px) 
+  and (-webkit-min-device-pixel-ratio: 3) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* Portrait */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 812px) 
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: portrait) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+}
+
+/* Landscape */
+@media only screen 
+  and (min-device-width: 375px) 
+  and (max-device-width: 812px) 
+  and (-webkit-min-device-pixel-ratio: 3)
+  and (orientation: landscape) { 
+    .container-grid {
+      display: grid;
+      
+      grid-template-columns: auto;
+      
+    
+    }
+    
+    
+    .container-grid .box-grid {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
 }

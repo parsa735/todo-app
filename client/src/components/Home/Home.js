@@ -35,20 +35,20 @@ const Home = (props) => {
     return (
 
 
-        <div className="row">
-            <div className="col-sm-4"></div>
-            <div className="col-sm-4">
-                <center>
-                    <div className="box-primary">
+        <div className="container-grid">
+            
+
+                <div className="box-primary box-grid">
+                    <center>
                         <Todoform todolist={todolist} readTodos={readTodos} />
                         <br />
                         <br />
-                        <Todolist todolist={todolist} readTodos={readTodos} updateTodo={updateTodo} deleteTodo={deleteTodo}/>
-                    </div>
-                </center>
+                        <Todolist todolist={todolist} readTodos={readTodos} updateTodo={updateTodo} deleteTodo={deleteTodo} />
+                    </center>
 
-            </div>
-            <div className="col-sm-4"></div>
+                </div>
+
+            
         </div>
     )
 }
