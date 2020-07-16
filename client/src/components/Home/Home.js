@@ -16,15 +16,21 @@ const Home = (props) => {
 
         todoSrv.patch(id, { text: text }).then(res => {
             readTodos();
-        })
+        }).catch(e => { })
 
 
+    }
+
+    const completeTodo = (id, value) => {
+        todoSrv.patch(id, { completed: value }).then(res => {
+            readTodos();
+        }).catch(e => { })
     }
 
     const deleteTodo = id => {
         todoSrv.remove(id).then(res => {
             readTodos();
-        })
+        }).catch(e => { })
     }
     useEffect(() => {
         todoSrv.find({ query: { $limit: 10000 } }).then((res) => {
@@ -36,19 +42,23 @@ const Home = (props) => {
 
 
         <div className="container-grid">
-            
 
-                <div className="box-primary box-grid">
-                    <center>
-                        <Todoform todolist={todolist} readTodos={readTodos} />
-                        <br />
-                        <br />
-                        <Todolist todolist={todolist} readTodos={readTodos} updateTodo={updateTodo} deleteTodo={deleteTodo} />
-                    </center>
 
-                </div>
+            <div className="box-primary box-grid">
+                <center>
+                    <Todoform todolist={todolist} readTodos={readTodos} />
+                    <br />
+                    <br />
+                    <Todolist todolist={todolist}
+                        readTodos={readTodos}
+                        updateTodo={updateTodo}
+                        deleteTodo={deleteTodo}
+                        completeTodo={completeTodo} />
+                </center>
 
-            
+            </div>
+
+
         </div>
     )
 }

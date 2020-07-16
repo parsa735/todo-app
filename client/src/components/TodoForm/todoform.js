@@ -3,18 +3,17 @@ import { todoSrv } from '../../services/featherServices'
 import "./todoform.css"
 const Todoform = props => {
 
-    const todo = {
-        text: useHandleForm(''),
-        compeleted: false
-    }
+    const [todo, setTodo] = useState({ text: "", completed: false });
+    const updateTodoState = (key, value) => setTodo(p => ({ ...p, [key]: value }));
 
     const createTodo = () => {
-
-        todoSrv.create({
-            text: todo.text.value
-        }).then((res) => {
+        
+        todoSrv.create(todo).then((res) => {
+            console.log(res)
             // props.setTodolist(prev => [...prev , res])
             props.readTodos();
+        }).catch(e => {
+            
         })
 
     }
@@ -25,9 +24,10 @@ const Todoform = props => {
 
         <Fragment>
             <div className="input-plus">
-                <input type="text" placeholder="Enter text" className="form-control"  {...todo.text} /><i className="fa fa-plus-circle" onClick={createTodo}></i>
+                <input type="text" placeholder="Enter text" className="form-control" onChange={event => updateTodoState("text", event.target.value)} />
+                <i className="fa fa-plus-circle" onClick={createTodo}></i>
             </div>
-            <br />
+            
         </Fragment>
 
 
@@ -37,15 +37,5 @@ const Todoform = props => {
 
     )
 }
-const useHandleForm = initialValue => {
-    const [value, setValue] = useState(initialValue)
 
-    const handleChange = e => {
-        setValue(e.target.value)
-    }
-    return ({
-        value,
-        onChange: handleChange
-    })
-}
 export default Todoform

@@ -1,9 +1,11 @@
 // Initializes the `todos` service on path `/todos`
 const { Todos } = require('./todos.class');
+const createModel = require('../../models/todos.model');
 const hooks = require('./todos.hooks');
 
 module.exports = function (app) {
   const options = {
+    Model: createModel(app),
     paginate: app.get('paginate')
   };
 

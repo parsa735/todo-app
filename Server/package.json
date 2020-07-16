@@ -1,5 +1,5 @@
 {
-  "name": "todo-app",
+  "name": "server",
   "description": "",
   "version": "0.0.0",
   "homepage": "",
@@ -45,10 +45,10 @@
     "@feathersjs/transport-commons": "^4.5.5",
     "compression": "^1.7.4",
     "cors": "^2.8.5",
-    "feathers-mongodb": "^6.1.0",
+    "feathers-mongoose": "^8.3.1",
     "helmet": "^3.23.3",
-    "mongodb": "^3.5.9",
     "mongodb-core": "^3.2.7",
+    "mongoose": "^5.9.24",
     "serve-favicon": "^2.5.0",
     "winston": "^3.3.3"
   },
