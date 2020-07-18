@@ -50,7 +50,8 @@
     "mongodb-core": "^3.2.7",
     "mongoose": "^5.9.24",
     "serve-favicon": "^2.5.0",
-    "winston": "^3.3.3"
+    "winston": "^3.3.3",
+    "yarn": "^1.22.4"
   },
   "devDependencies": {
     "axios": "^0.19.2",

@@ -41,6 +41,7 @@ body {
 }
 
 .box-primary ol {
+  margin-top: 3rem;
   text-align: center;
   margin-right: -55px;
 }

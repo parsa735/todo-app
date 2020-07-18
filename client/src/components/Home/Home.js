@@ -48,18 +48,15 @@ const Home = props => {
   return (
     <div className="container-grid">
       <div className="box-primary box-grid">
-        <center>
-          <Todoform todolist={todolist} readTodos={readTodos} />
-          <br />
-          <br />
-          <Todolist
-            todolist={todolist}
-            readTodos={readTodos}
-            updateTodo={updateTodo}
-            deleteTodo={deleteTodo}
-            completeTodo={completeTodo}
-          />
-        </center>
+        <Todoform todolist={todolist} readTodos={readTodos} />
+
+        <Todolist
+          todolist={todolist}
+          readTodos={readTodos}
+          updateTodo={updateTodo}
+          deleteTodo={deleteTodo}
+          completeTodo={completeTodo}
+        />
       </div>
     </div>
   );
