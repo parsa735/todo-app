@@ -9,10 +9,10 @@ module.exports = function (app) {
   const schema = new Schema(
     {
       text: { type: String, required: false },
-      completed: { type: Boolean, required: false },
+      completed: { type: Boolean, required: false }
     },
     {
-      timestamps: true,
+      timestamps: true
     }
   );
 

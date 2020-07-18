@@ -1,45 +1,16 @@
-# todo-app
-
-> 
-
-## About
-
-This project uses [Feathers](http://feathersjs.com). An open source web framework for building modern real-time applications.
+# Todo App
 
 ## Getting Started
 
-Getting up and running is as easy as 1, 2, 3.
+- Run `yarn deps` in the root of the project to install dependencies.
+- Run `yarn dev` inside the client folder and `yarn dev` inside the server folder to start the servers
 
-1. Make sure you have [NodeJS](https://nodejs.org/) and [npm](https://www.npmjs.com/) installed.
-2. Install your dependencies
+## Tasks
 
-    ```
-    cd path/to/todo-app
-    npm install
-    ```
+- Run `yarn format` to format all the files with Prettier.
 
-3. Start your app
+## Todo
 
-    ```
-    npm start
-    ```
-
-## Testing
-
-Simply run `npm test` and all your tests in the `test/` directory will be run.
-
-## Scaffolding
-
-Feathers has a powerful command line interface. Here are a few things it can do:
-
-```
-$ npm install -g @feathersjs/cli          # Install Feathers CLI
-
-$ feathers generate service               # Generate a new Service
-$ feathers generate hook                  # Generate a new Hook
-$ feathers help                           # Show all commands
-```
-
-## Help
-
-For more information on all the things you can do with Feathers visit [docs.feathersjs.com](http://docs.feathersjs.com).
+- [ ] Add a [toaster](https://www.npmjs.com/package/@ajmey/toaster) to indicate when a todo is created, deleted, etc
+- [ ] Rename Server to server (lowercase)
+- [ ] Change the structure of the app, instead of components, divide the app into features

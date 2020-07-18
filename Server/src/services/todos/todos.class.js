@@ -1,5 +1,3 @@
-const { Service } = require('feathers-mongoose');
+const { Service } = require("feathers-mongoose");
 
-exports.Todos = class Todos extends Service {
-  
-};
+exports.Todos = class Todos extends Service {};
