@@ -1,19 +1,12 @@
 import React, { useState, Fragment } from "react";
 import "./todolist.css";
 const Todolist = props => {
-  const [detail, setDetail] = useState(false);
-  const [style, setStyle] = useState("detail-card-none");
-  const showDetails = () => {
-    detail ? setStyle("detail-card-block") : setStyle("detail-card-none");
-  };
-
   return (
     <div>
       <ol>
         {props.todolist.map((item, key) => {
           return (
             <Fragment>
-              <DetailsCard item={item} style={style} />
               <li key={key}>
                 <i
                   className="fa fa-angle-up"
@@ -60,14 +53,6 @@ const Compeleted = props => {
       ></i>
     );
   }
-};
-
-const DetailsCard = props => {
-  return (
-    <div className={props.style}>
-      <p>{props.item.text}</p>
-    </div>
-  );
 };
 
 export default Todolist;
