@@ -12,6 +12,7 @@ const Todoform = props => {
       .create(todo)
       .then(res => {
         // props.setTodolist(prev => [...prev , res])
+        props.toasterMessage("todo created!", true, 2500);
         props.readTodos();
       })
       .catch(e => {});

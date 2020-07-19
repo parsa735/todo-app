@@ -2,6 +2,11 @@
 # yarn lockfile v1
 
 
+"@ajmey/toaster@^0.5.1":
+  version "0.5.1"
+  resolved "https://registry.yarnpkg.com/@ajmey/toaster/-/toaster-0.5.1.tgz#1c97f56a68f470d07b373465dafa159ad3eec1e7"
+  integrity sha512-X9j3i5j208sUavVG/Jh6K6ZZcmg/pHnwG+5jabMc3yD4Lq7Re0ZxypdwZen3DRyofPb27qWY43suyJdDSA/ckg==
+
 "@babel/code-frame@7.8.3":
   version "7.8.3"
   resolved "https://registry.yarnpkg.com/@babel/code-frame/-/code-frame-7.8.3.tgz#33e25903d7481181534e12ec0a25f16b6fcf419e"

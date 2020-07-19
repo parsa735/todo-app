@@ -8,14 +8,6 @@ const Todolist = props => {
           return (
             <Fragment>
               <li key={key}>
-                <i
-                  className="fa fa-angle-up"
-                  id="detail-btn"
-                  onClick={() => {
-                    setDetail(!detail);
-                    showDetails();
-                  }}
-                ></i>
                 <input
                   type="text"
                   id={item._id.substr(15, 25)}
