@@ -6,7 +6,7 @@
   "author": "Parsa",
   "scripts": {
     "format": "prettier . --write",
-    "deps": "(cd client && yarn) && (cd Server && yarn)"
+    "deps": "(cd client && yarn) && (cd apiserver && yarn)"
   },
   "devDependencies": {
     "prettier": "2.0.5"
