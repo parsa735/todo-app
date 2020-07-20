@@ -1,6 +1,6 @@
 import React, { useState, Fragment } from "react";
 import { todoSrv } from "../../services/featherServices";
-import "./form.css";
+import "./new-todo.css";
 
 const Todoform = props => {
   const [todo, setTodo] = useState({ text: "", completed: false });

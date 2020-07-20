@@ -1,8 +1,7 @@
 import React, { useEffect, useState, Fragment } from "react";
 import "./todos.css";
 import { todoSrv } from "../../services/featherServices";
-import Todoform from "./form";
-import Todolist from "./list";
+import NewTodo from "./new-todo";
 import TodoItem from "./todo-item";
 
 const Todos = props => {
@@ -19,33 +18,39 @@ const Todos = props => {
     refreshTodos();
   }, []);
 
-  const updateTodoText = (id, text) => {
-    todoSrv
-      .patch(id, { text: text })
-      .then(refreshTodos)
-      .then(_ => window.toaster.success("Todo was updated"))
-      .catch(e => window.toaster.failure(e.message));
+  const updateTodoText = async (id, text) => {
+    try {
+      await todoSrv.patch(id, { text });
+      window.toaster.success("Todo was updated");
+      await refreshTodos();
+    } catch (err) {
+      window.toaster.failure(err.message);
+    }
   };
 
-  const completeTodo = (id, value) => {
-    todoSrv
-      .patch(id, { completed: value })
-      .then(refreshTodos)
-      .then(_ => window.toaster.success("Todo completed"))
-      .catch(e => window.toaster.failure(e.message));
+  const completeTodo = async (id, completed) => {
+    try {
+      await todoSrv.patch(id, { completed });
+      window.toaster.success("Todo completed");
+      await refreshTodos();
+    } catch (err) {
+      window.toaster.failure(err.message);
+    }
   };
 
-  const deleteTodo = id => {
-    todoSrv
-      .remove(id)
-      .then(refreshTodos)
-      .then(_ => window.toaster.success("Todo was deleted"))
-      .catch(e => window.toaster.failure(e.message));
+  const deleteTodo = async id => {
+    try {
+      await todoSrv.remove(id);
+      window.toaster.success("Todo was deleted");
+      await refreshTodos();
+    } catch (err) {
+      window.toaster.failure(err.message);
+    }
   };
 
   return (
     <div>
-      <Todoform refreshTodos={refreshTodos} />
+      <NewTodo refreshTodos={refreshTodos} />
       <ol>
         {todos.map(todo => {
           return (
