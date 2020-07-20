@@ -3,8 +3,10 @@ import React, { useState } from "react";
 import client from "../../common/client";
 const todosSvc = client.service("todos");
 
+const initialState = { text: "", completed: false };
+
 const NewTodo = props => {
-  const [todo, setTodo] = useState({ text: "", completed: false });
+  const [todo, setTodo] = useState(initialState);
 
   const updateTodoState = (key, value) =>
     setTodo(p => ({ ...p, [key]: value }));
@@ -13,7 +15,7 @@ const NewTodo = props => {
     try {
       await todosSvc.create(todo);
       window.toaster.success("Todo was created");
-      updateTodoState("text", "");
+      setTodo(initialState);
     } catch (err) {
       window.toaster.failure(err.message);
     }
