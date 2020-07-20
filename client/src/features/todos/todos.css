@@ -6,6 +6,13 @@ body {
   overflow-x: hidden;
 }
 
+.todo-item {
+}
+
+.todo-item input.todo-done {
+  text-decoration: line-through;
+}
+
 .container-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

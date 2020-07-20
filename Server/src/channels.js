@@ -46,7 +46,7 @@ module.exports = function (app) {
     ); // eslint-disable-line
 
     // e.g. to publish all service events to all authenticated users use
-    return app.channel("authenticated");
+    return app.channel("anonymous");
   });
 
   // Here you can also add service specific event publishers

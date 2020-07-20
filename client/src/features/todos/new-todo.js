@@ -1,21 +1,21 @@
+import "./new-todo.css";
 import React, { useState, Fragment } from "react";
-import { todoSrv } from "../../services/featherServices";
-import "./todoform.css";
+import client from "../../common/client";
+const todosSvc = client.service("todos");
 
 const Todoform = props => {
   const [todo, setTodo] = useState({ text: "", completed: false });
   const updateTodoState = (key, value) =>
     setTodo(p => ({ ...p, [key]: value }));
 
-  const createTodo = () => {
-    todoSrv
-      .create(todo)
-      .then(res => {
-        // props.setTodolist(prev => [...prev , res])
-        props.toasterMessage("todo created!", true, 2500);
-        props.readTodos();
-      })
-      .catch(e => {});
+  const createTodo = async () => {
+    try {
+      await todosSvc.create(todo);
+      window.toaster.success("Todo was created");
+      updateTodoState("text", "");
+    } catch (err) {
+      window.toaster.failure(err.message);
+    }
   };
 
   return (
@@ -24,6 +24,7 @@ const Todoform = props => {
         <input
           type="text"
           placeholder="Enter text"
+          value={todo.text}
           className="form-control"
           onChange={event => updateTodoState("text", event.target.value)}
         />
