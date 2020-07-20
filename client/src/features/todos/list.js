@@ -1,5 +1,5 @@
 import React, { useState, Fragment } from "react";
-import "./todolist.css";
+import "./list.css";
 const Todolist = props => {
   return (
     <div>
@@ -13,7 +13,7 @@ const Todolist = props => {
                   id={item._id.substr(15, 25)}
                   value={item.text}
                   onChange={e => {
-                    props.updateTodo(e.target.value, item._id);
+                    props.updateTodoText(e.target.value, item._id);
                   }}
                 />
                 <i

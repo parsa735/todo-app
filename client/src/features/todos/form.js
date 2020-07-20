@@ -1,6 +1,6 @@
 import React, { useState, Fragment } from "react";
 import { todoSrv } from "../../services/featherServices";
-import "./todoform.css";
+import "./form.css";
 
 const Todoform = props => {
   const [todo, setTodo] = useState({ text: "", completed: false });
@@ -10,12 +10,9 @@ const Todoform = props => {
   const createTodo = () => {
     todoSrv
       .create(todo)
-      .then(res => {
-        // props.setTodolist(prev => [...prev , res])
-        props.toasterMessage("todo created!", true, 2500);
-        props.readTodos();
-      })
-      .catch(e => {});
+      .then(props.refreshTodos)
+      .then(_ => window.toaster.success("Todo was created"))
+      .catch(e => window.toaster.failure(e.message));
   };
 
   return (
