@@ -11,12 +11,12 @@ const Todoform = props => {
   const createTodo = async () => {
     try {
       await todosSvc.create(todo);
-      window.toaster.success("Todo was created")
+      window.toaster.success("Todo was created");
       updateTodoState("text", "");
     } catch (err) {
-      window.toaster.failure(err.message)
+      window.toaster.failure(err.message);
     }
-  }
+  };
 
   return (
     <Fragment>

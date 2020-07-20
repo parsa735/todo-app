@@ -1,4 +1,4 @@
-import React, { useState} from "react";
+import React, { useState } from "react";
 
 const TodoItem = props => {
   const [todo, setTodo] = useState({
