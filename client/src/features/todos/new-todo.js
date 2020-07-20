@@ -1,6 +1,7 @@
-import React, { useState, Fragment } from "react";
-import { todoSrv } from "../../services/featherServices";
 import "./new-todo.css";
+import React, { useState, Fragment } from "react";
+import client from "../../common/client";
+const todosSvc = client.service("todos");
 
 const Todoform = props => {
   const [todo, setTodo] = useState({ text: "", completed: false });
@@ -9,11 +10,9 @@ const Todoform = props => {
 
   const createTodo = async () => {
     try {
-      await todoSrv.create(todo);
+      await todosSvc.create(todo);
       window.toaster.success("Todo was created")
       updateTodoState("text", "");
-      await props.refreshTodos();
-
     } catch (err) {
       window.toaster.failure(err.message)
     }

@@ -1,14 +1,16 @@
-import React, { useEffect, useState, Fragment } from "react";
 import "./todos.css";
-import { todoSrv } from "../../services/featherServices";
+import React, { useEffect, useState, Fragment } from "react";
+import client from "../../common/client";
 import NewTodo from "./new-todo";
 import TodoItem from "./todo-item";
+
+const todosSvc = client.service("todos");
 
 const Todos = props => {
   const [todos, setTodos] = useState([]);
 
   const refreshTodos = () => {
-    todoSrv.find({ query: { $limit: 10000 } }).then(res => {
+    todosSvc.find({ query: { $limit: 10000 } }).then(res => {
       setTodos(res.data);
     });
   };
@@ -18,11 +20,24 @@ const Todos = props => {
     refreshTodos();
   }, []);
 
+  /* Subscribe to todos CRUD events, created, patched, removed */
+  useEffect(() => {
+    const events = ["created", "patched", "removed"];
+    events.forEach(event => {
+      todosSvc.on(event, d => {
+        refreshTodos();
+      });
+    });
+
+    return () => {
+      events.forEach(event => todosSvc.off(event));
+    };
+  }, []);
+
   const updateTodoText = async (id, text) => {
     try {
-      await todoSrv.patch(id, { text });
+      await todosSvc.patch(id, { text });
       window.toaster.success("Todo was updated");
-      await refreshTodos();
     } catch (err) {
       window.toaster.failure(err.message);
     }
@@ -30,9 +45,8 @@ const Todos = props => {
 
   const completeTodo = async (id, completed) => {
     try {
-      await todoSrv.patch(id, { completed });
+      await todosSvc.patch(id, { completed });
       window.toaster.success("Todo completed");
-      await refreshTodos();
     } catch (err) {
       window.toaster.failure(err.message);
     }
@@ -40,9 +54,8 @@ const Todos = props => {
 
   const deleteTodo = async id => {
     try {
-      await todoSrv.remove(id);
+      await todosSvc.remove(id);
       window.toaster.success("Todo was deleted");
-      await refreshTodos();
     } catch (err) {
       window.toaster.failure(err.message);
     }

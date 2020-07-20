@@ -10,4 +10,6 @@ const client = feathers();
 
 client.configure(socketio(socket));
 
-export default client;
+window.client = client;
+
+export default window.client;
