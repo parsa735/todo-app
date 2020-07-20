@@ -3,26 +3,23 @@ import "./todos.css";
 import { todoSrv } from "../../services/featherServices";
 import Todoform from "./form";
 import Todolist from "./list";
-
-
+import TodoItem from "./todo-item";
 
 const Todos = props => {
-  const [todolist, setTodolist] = useState([]);
-
-  /* Get all the todos on component load */
-  useEffect(() => {
-    todoSrv.find({ query: { $limit: 10000 } }).then(res => {
-      setTodolist(res.data);
-    });
-  }, []);
+  const [todos, setTodos] = useState([]);
 
   const refreshTodos = () => {
     todoSrv.find({ query: { $limit: 10000 } }).then(res => {
-      setTodolist(res.data);
+      setTodos(res.data);
     });
   };
 
-  const updateTodoText = (text, id) => {
+  /* Get all the todos on component load */
+  useEffect(() => {
+    refreshTodos();
+  }, []);
+
+  const updateTodoText = (id, text) => {
     todoSrv
       .patch(id, { text: text })
       .then(refreshTodos)
@@ -50,25 +47,15 @@ const Todos = props => {
     <div>
       <Todoform refreshTodos={refreshTodos} />
       <ol>
-        {todolist.map((item, key) => {
+        {todos.map(todo => {
           return (
-            <li className="todo-item" key={key}>
-              <input
-                type="text"
-                id={item._id.substr(15, 25)}
-                value={item.text}
-                className={`${item.completed ? "todo-done" : ""}`}
-                onChange={e => {
-                  props.updateTodoText(e.target.value, item._id);
-                }}
-              />
-              <button onClick={_ => deleteTodo(item._id)}>
-                <i className="fa fa-trash"></i>
-              </button>
-              <button onClick={_ => completeTodo(item._id, !item.completed)}>
-                <i className="fa fa-check-circle"></i>
-              </button>
-            </li>
+            <TodoItem
+              key={todo._id}
+              completeTodo={completeTodo}
+              deleteTodo={deleteTodo}
+              updateTodoText={updateTodoText}
+              todo={todo}
+            />
           );
         })}
       </ol>

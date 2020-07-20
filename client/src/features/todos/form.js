@@ -7,13 +7,17 @@ const Todoform = props => {
   const updateTodoState = (key, value) =>
     setTodo(p => ({ ...p, [key]: value }));
 
-  const createTodo = () => {
-    todoSrv
-      .create(todo)
-      .then(props.refreshTodos)
-      .then(_ => window.toaster.success("Todo was created"))
-      .catch(e => window.toaster.failure(e.message));
-  };
+  const createTodo = async () => {
+    try {
+      await todoSrv.create(todo);
+      window.toaster.success("Todo was created")
+      updateTodoState("text", "");
+      await props.refreshTodos();
+
+    } catch (err) {
+      window.toaster.failure(err.message)
+    }
+  }
 
   return (
     <Fragment>
@@ -21,6 +25,7 @@ const Todoform = props => {
         <input
           type="text"
           placeholder="Enter text"
+          value={todo.text}
           className="form-control"
           onChange={event => updateTodoState("text", event.target.value)}
         />
