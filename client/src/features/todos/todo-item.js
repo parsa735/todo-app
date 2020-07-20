@@ -9,7 +9,7 @@ const TodoItem = props => {
   const updateTodo = (key, value) => setTodo(p => ({ ...p, [key]: value }));
 
   return (
-    <li className="todo-item">
+    <div className="todo-item">
       <input
         type="text"
         value={todo.text}
@@ -27,7 +27,7 @@ const TodoItem = props => {
       <button onClick={_ => props.updateTodoText(props.todo._id, todo.text)}>
         <i className="fa fa-check"></i>
       </button>
-    </li>
+    </div>
   );
 };
 

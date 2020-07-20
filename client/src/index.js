@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import App from "./App";
-import * as serviceWorker from "./serviceWorker";
+import App from "./application";
+import * as serviceWorker from "./worker";
 import "bootstrap/dist/css/bootstrap.css";
 import "@ajmey/toaster/themes/theme-default.min.css";
 import { useToaster } from "@ajmey/toaster/toaster";

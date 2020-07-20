@@ -1,9 +1,8 @@
 import "./todos.css";
-import React, { useEffect, useState, Fragment } from "react";
+import React, { useEffect, useState } from "react";
 import client from "../../common/client";
 import NewTodo from "./new-todo";
 import TodoItem from "./todo-item";
-
 const todosSvc = client.service("todos");
 
 const Todos = props => {
@@ -20,7 +19,10 @@ const Todos = props => {
     refreshTodos();
   }, []);
 
-  /* Subscribe to todos CRUD events, created, patched, removed */
+  /* Subscribe to todos CRUD events, created, patched, removed
+   * because of this, we won't have to worry about fetching todos again
+   * every time after any change to todos.
+   */
   useEffect(() => {
     const events = ["created", "patched", "removed"];
     events.forEach(event => {
@@ -63,17 +65,18 @@ const Todos = props => {
 
   return (
     <div>
-      <NewTodo refreshTodos={refreshTodos} />
+      <NewTodo />
       <ol>
         {todos.map(todo => {
           return (
-            <TodoItem
-              key={todo._id}
-              completeTodo={completeTodo}
-              deleteTodo={deleteTodo}
-              updateTodoText={updateTodoText}
-              todo={todo}
-            />
+            <li key={todo._id}>
+              <TodoItem
+                completeTodo={completeTodo}
+                deleteTodo={deleteTodo}
+                updateTodoText={updateTodoText}
+                todo={todo}
+              />
+            </li>
           );
         })}
       </ol>

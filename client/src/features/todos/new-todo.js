@@ -1,10 +1,11 @@
 import "./new-todo.css";
-import React, { useState, Fragment } from "react";
+import React, { useState } from "react";
 import client from "../../common/client";
 const todosSvc = client.service("todos");
 
-const Todoform = props => {
+const NewTodo = props => {
   const [todo, setTodo] = useState({ text: "", completed: false });
+
   const updateTodoState = (key, value) =>
     setTodo(p => ({ ...p, [key]: value }));
 
@@ -19,19 +20,17 @@ const Todoform = props => {
   };
 
   return (
-    <Fragment>
-      <div className="input-plus">
-        <input
-          type="text"
-          placeholder="Enter text"
-          value={todo.text}
-          className="form-control"
-          onChange={event => updateTodoState("text", event.target.value)}
-        />
-        <i className="fa fa-plus-circle" onClick={createTodo}></i>
-      </div>
-    </Fragment>
+    <div className="input-plus">
+      <input
+        type="text"
+        placeholder="Enter text"
+        value={todo.text}
+        className="form-control"
+        onChange={event => updateTodoState("text", event.target.value)}
+      />
+      <i className="fa fa-plus-circle" onClick={createTodo}></i>
+    </div>
   );
 };
 
-export default Todoform;
+export default NewTodo;
