@@ -1,0 +1,14 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "git@gitlab.com:parsa735/todo-app.git",
+  "author": "Parsa",
+  "scripts": {
+    "format": "prettier . --write",
+    "deps": "(cd client && yarn) && (cd apiserver && yarn)"
+  },
+  "devDependencies": {
+    "prettier": "2.0.5"
+  }
+}
