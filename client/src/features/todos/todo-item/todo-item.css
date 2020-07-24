@@ -1,0 +1,54 @@
+.todo-item {
+  height: 4rem;
+  line-height: 4rem;
+}
+
+.todo-item--completed {
+  background: rgb(225, 225, 228);
+  background: linear-gradient(
+    90deg,
+    rgb(247 247 247) 0%,
+    rgb(247 247 247) 45%,
+    rgba(243, 246, 247, 1) 79%
+  );
+  height: 4rem;
+  line-height: 4rem;
+}
+
+.todo-item__input {
+}
+.todo-item__input--completed {
+  text-decoration: line-through;
+  color: red !important;
+}
+.todo-item__update-btn,
+.todo-item__delete-btn {
+  border: none;
+  text-align: center;
+  background-color: inherit;
+  margin-left: 0.5rem;
+  width: 2rem;
+}
+
+.todo-item__update-btn:focus,
+.todo-item__delete-btn:focus {
+  border: none !important;
+  outline: none !important;
+}
+
+.todo-item__complete-btn {
+  margin-right: 3rem;
+}
+
+.todo-item__complete-btn--completed {
+  margin-right: 3rem;
+  visibility: hidden;
+}
+
+.todo-item__delete-btn--completed {
+  visibility: hidden;
+}
+
+.todo-item__update-btn--completed {
+  visibility: hidden;
+}

@@ -1,6 +1,6 @@
 import "./new-todo.css";
 import React, { useState } from "react";
-import client from "../../common/client";
+import client from "../../../common/client";
 const todosSvc = client.service("todos");
 
 const initialState = { text: "", completed: false };
@@ -30,7 +30,9 @@ const NewTodo = props => {
         className="form-control"
         onChange={event => updateTodoState("text", event.target.value)}
       />
-      <i className="fa fa-plus-circle" onClick={createTodo}></i>
+      <button onClick={createTodo}>
+        <i className="fa fa-plus"></i>
+      </button>
     </div>
   );
 };

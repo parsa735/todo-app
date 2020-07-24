@@ -1,0 +1,39 @@
+.input-plus {
+  display: inline-block;
+  position: absolute;
+  top: 32rem;
+  z-index: 10000;
+  padding: 10px;
+  width: 35rem;
+  border-top: 1px solid #f1ecec;
+  height: 6.5rem;
+  background-color: white;
+}
+
+.input-plus input {
+  border-radius: 5px;
+  border: none;
+  width: 250px;
+  height: 30px;
+  display: inline-block;
+}
+
+.input-plus input:focus {
+  border: none;
+  transform: scale(1.1, 1.1);
+}
+
+.input-plus button {
+  font-size: 16px;
+  border: none;
+  background-color: white;
+  width: 3.5rem;
+  background-color: #ef4343;
+  text-align: center;
+  margin-left: 12rem;
+  margin-top: 0.8rem;
+  vertical-align: middle;
+  color: white;
+  height: 3.5rem;
+  border-radius: 0.3rem;
+}
